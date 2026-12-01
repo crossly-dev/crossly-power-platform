@@ -1,0 +1,25 @@
+{
+  "name": "crossly-power-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Crossly connector for Power Automate, Power Apps, Logic Apps and Copilot Studio.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-swagger.mjs",
+    "build:icon": "node scripts/build-icon.mjs",
+    "drift": "node scripts/build-swagger.mjs --check",
+    "validate": "swagger-cli validate certified-connectors/Crossly/apiDefinition.swagger.json && node scripts/check-connector.mjs"
+  },
+  "devDependencies": {
+    "@apidevtools/swagger-cli": "4.0.4",
+    "@resvg/resvg-js": "2.6.2",
+    "ajv": "8.20.0",
+    "ajv-draft-04": "1.0.0",
+    "json5": "2.2.3",
+    "pngjs": "7.0.0"
+  }
+}

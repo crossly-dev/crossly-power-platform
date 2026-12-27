@@ -1,4 +1,38 @@
-# Crossly for Microsoft Power Platform
+<p align="center">
+  <a href="https://crossly.net"><img src="https://crossly.net/logo.png" alt="Crossly" height="64"></a>
+</p>
+<h1 align="center">Crossly for Microsoft Power Platform</h1>
+<p align="center">Crossly connector for Power Automate, Power Apps, Logic Apps and Copilot Studio, signed in with OAuth 2.0.</p>
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/official-integration.svg" alt="Official Crossly integration" height="28"></a><br>
+  <a href="https://github.com/crossly-dev/crossly-power-platform/actions/workflows/validate.yml"><img src="https://github.com/crossly-dev/crossly-power-platform/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://github.com/crossly-dev/crossly-power-platform/blob/main/LICENSE"><img src="https://img.shields.io/github/license/crossly-dev/crossly-power-platform" alt="License"></a>
+</p>
+<p align="center">
+  <a href="https://crossly.net/docs">Docs</a> ·
+  <a href="https://crossly.net/docs/api-quickstart">Guide</a> ·
+  <a href="https://crossly.net/register">Free account</a> ·
+  <a href="https://github.com/crossly-dev">All Crossly repos</a>
+</p>
+
+## Quick start
+
+Clone this repository, then rebuild and validate the connector definition:
+
+```
+npm ci
+npm run build      # reads https://crossly.net/openapi/seller.json and rewrites apiDefinition.swagger.json
+npm run validate   # Swagger 2.0 validation + Microsoft's schemas + the certification rules
+```
+
+The operation set and every summary and description are in `scripts/operations.mjs`; parameter types and response
+schemas come from the live spec, so a field Crossly renames or retypes shows up as a diff. The weekly `drift` job
+fails when the committed definition no longer matches the live API.
+
+Operation IDs are permanent once certified: removing or renaming one, or making an optional parameter required, is a
+breaking change Microsoft's checks reject.
+
+## Overview
 
 The Crossly connector for Power Automate, Power Apps, Logic Apps and Copilot Studio: 31 actions and 3 webhook
 triggers over the [Crossly API](https://crossly.net/docs), signed in with OAuth 2.0.
@@ -15,21 +49,6 @@ so it can be copied there as is:
 | `script.csx` | Custom code for the webhook triggers (subscribe call and `Location` header). |
 | `readme.md` | The connector documentation, in Microsoft's certified-connector template. |
 | `intro.md` | The documentation that goes in the certification package. |
-
-## Regenerating the definition
-
-```
-npm ci
-npm run build      # reads https://crossly.net/openapi/seller.json and rewrites apiDefinition.swagger.json
-npm run validate   # Swagger 2.0 validation + Microsoft's schemas + the certification rules
-```
-
-The operation set and every summary and description are in `scripts/operations.mjs`; parameter types and response
-schemas come from the live spec, so a field Crossly renames or retypes shows up as a diff. The weekly `drift` job
-fails when the committed definition no longer matches the live API.
-
-Operation IDs are permanent once certified: removing or renaming one, or making an optional parameter required, is a
-breaking change Microsoft's checks reject.
 
 ## Validation
 
@@ -53,4 +72,14 @@ in `certified-connectors/Crossly` of microsoft/PowerPlatformConnectors.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](https://github.com/crossly-dev/crossly-power-platform/blob/main/LICENSE)
+
+---
+
+<p align="center">
+  <a href="https://crossly.net"><img src="https://raw.githubusercontent.com/crossly-dev/.github/main/badges/crossly.svg" alt="Crossly"></a>
+</p>
+<p align="center">
+  <b>Crossly</b>: list once, sell everywhere.<br>
+  <a href="https://crossly.net">Website</a> · <a href="https://crossly.net/docs">API docs</a> · <a href="https://github.com/crossly-dev/crossly-sdk">SDK</a> · <a href="https://github.com/crossly-dev/crossly-cli">CLI</a> · <a href="https://github.com/crossly-dev/crossly-mcp">MCP</a> · <a href="https://github.com/crossly-dev">All repos</a>
+</p>
